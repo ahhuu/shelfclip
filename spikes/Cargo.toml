@@ -1,0 +1,10 @@
+# Phase 0 技术验证共享 Workspace
+# 所有 Spike 共用 target/ 目录，避免重复编译并节省硬盘空间
+[workspace]
+resolver = "2"
+members = [
+    "spike-window-mem/src-tauri",
+    "spike-paste/src-tauri",
+    "spike-capture",
+    "spike-clipboard",
+]

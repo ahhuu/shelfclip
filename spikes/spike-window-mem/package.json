@@ -1,0 +1,15 @@
+{
+  "name": "spike-window-mem",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ShelfClip Phase 0 子任务 0.1：透明无边框窗口、Acrylic 材质与内存/拖动验证",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

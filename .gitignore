@@ -1,0 +1,18 @@
+# 前端构建与依赖
+node_modules/
+dist/
+
+# Rust 构建产物与 Tauri 生成文件
+src-tauri/target/
+src-tauri/gen/
+
+# Phase 0 验证产物与日志
+spikes/target/
+spikes/*/node_modules/
+spikes/*/out/
+spikes/*/benchmark.json
+spikes/*/paste_log.json
+*.log
+
+# 本地发布成品（二进制安装包通过 GitHub Releases 分发，不入 Git 源码库）
+release/

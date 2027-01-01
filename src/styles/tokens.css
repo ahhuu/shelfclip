@@ -1,0 +1,242 @@
+/* 深色默认主题、浅色主题（显式与跟随系统）、高对比度与 7 类低饱和类型微标色变量 */
+:root {
+  --glass-tint-alpha: 0.56;
+  --glass-blur-px: 24px;
+  --glass-saturation: 160%;
+  --bg-glass-tint: rgba(16, 18, 26, var(--glass-tint-alpha));
+  --bg-glass-sheen: radial-gradient(
+      120% 55% at 50% -8%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 42%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0) 28%,
+      rgba(0, 0, 0, 0.08) 100%
+    );
+  --bg-solid-fallback: rgba(24, 26, 34, 0.96);
+  --surface-card: rgba(255, 255, 255, 0.065);
+  --surface-card-hover: rgba(255, 255, 255, 0.115);
+  --surface-card-selected: rgba(96, 165, 250, 0.18);
+  --surface-control: rgba(255, 255, 255, 0.08);
+  --surface-control-hover: rgba(255, 255, 255, 0.15);
+  --surface-input: rgba(0, 0, 0, 0.24);
+  --surface-input-focus: rgba(0, 0, 0, 0.36);
+  --surface-tabs-bg: rgba(0, 0, 0, 0.2);
+  --surface-tabs-active: rgba(255, 255, 255, 0.14);
+  --surface-action-bar: rgba(20, 22, 30, 0.88);
+  --surface-toast: rgba(18, 20, 28, 0.92);
+  --surface-menu: rgba(22, 24, 34, 0.9);
+  --surface-subtle: rgba(0, 0, 0, 0.16);
+  --surface-chip: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+
+  --border-inner: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.065);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-top-highlight: rgba(255, 255, 255, 0.24);
+  --border-selected: rgba(96, 165, 250, 0.62);
+  --specular-inset: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --card-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.24);
+
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.64);
+  --text-muted: rgba(255, 255, 255, 0.44);
+
+  --accent-primary: #60a5fa;
+  --accent-sensitive: #f5a524;
+  --accent-danger: #f87171;
+
+  /* 7 类低饱和类型微标色（对齐规格书 §6.2） */
+  --type-text: #a1a1aa;
+  --type-code: #60a5fa;
+  --type-log: #f87171;
+  --type-url: #2dd4bf;
+  --type-color: #e4e4e7;
+  --type-image: #c084fc;
+  --type-files: #a3e635;
+
+  --radius-panel: 8px;
+  --radius-card: 10px;
+  --shadow-panel: none;
+  --font-sans: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --motion-fast: 140ms ease-out;
+}
+
+/* 显式浅色主题（不依赖系统偏好） */
+:root[data-theme="light"] {
+  --bg-glass-tint: rgba(246, 248, 252, var(--glass-tint-alpha));
+  --bg-glass-sheen: radial-gradient(
+      120% 55% at 50% -10%,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.18) 44%,
+      rgba(255, 255, 255, 0) 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(15, 23, 42, 0.03) 100%
+    );
+  --bg-solid-fallback: rgba(245, 247, 251, 0.97);
+  --surface-card: rgba(255, 255, 255, 0.62);
+  --surface-card-hover: rgba(255, 255, 255, 0.86);
+  --surface-card-selected: rgba(37, 99, 235, 0.12);
+  --surface-control: rgba(15, 23, 42, 0.055);
+  --surface-control-hover: rgba(15, 23, 42, 0.11);
+  --surface-input: rgba(255, 255, 255, 0.72);
+  --surface-input-focus: rgba(255, 255, 255, 0.95);
+  --surface-tabs-bg: rgba(15, 23, 42, 0.055);
+  --surface-tabs-active: rgba(255, 255, 255, 0.9);
+  --surface-action-bar: rgba(250, 251, 253, 0.92);
+  --surface-toast: rgba(252, 252, 254, 0.94);
+  --surface-menu: rgba(252, 253, 255, 0.92);
+  --surface-subtle: rgba(15, 23, 42, 0.045);
+  --surface-chip: rgba(15, 23, 42, 0.06);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.34);
+
+  --border-inner: rgba(15, 23, 42, 0.08);
+  --border-subtle: rgba(15, 23, 42, 0.06);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-top-highlight: rgba(255, 255, 255, 0.92);
+  --border-selected: rgba(37, 99, 235, 0.55);
+  --specular-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --card-shadow-hover: 0 5px 16px rgba(15, 23, 42, 0.09);
+
+  --text-primary: rgba(15, 23, 42, 0.92);
+  --text-secondary: rgba(15, 23, 42, 0.64);
+  --text-muted: rgba(15, 23, 42, 0.45);
+
+  --accent-primary: #2563eb;
+  --accent-sensitive: #d97706;
+  --accent-danger: #dc2626;
+
+  --type-text: #52525b;
+  --type-code: #2563eb;
+  --type-log: #dc2626;
+  --type-url: #0d9488;
+  --type-color: #3f3f46;
+  --type-image: #9333ea;
+  --type-files: #65a30d;
+
+  --shadow-panel: 0 8px 28px rgba(15, 23, 42, 0.16);
+}
+
+/* 跟随系统浅色主题 */
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --bg-glass-tint: rgba(246, 248, 252, var(--glass-tint-alpha));
+    --bg-glass-sheen: radial-gradient(
+        120% 55% at 50% -10%,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.18) 44%,
+        rgba(255, 255, 255, 0) 78%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0) 30%,
+        rgba(15, 23, 42, 0.03) 100%
+      );
+    --bg-solid-fallback: rgba(245, 247, 251, 0.97);
+    --surface-card: rgba(255, 255, 255, 0.62);
+    --surface-card-hover: rgba(255, 255, 255, 0.86);
+    --surface-card-selected: rgba(37, 99, 235, 0.12);
+    --surface-control: rgba(15, 23, 42, 0.055);
+    --surface-control-hover: rgba(15, 23, 42, 0.11);
+    --surface-input: rgba(255, 255, 255, 0.72);
+    --surface-input-focus: rgba(255, 255, 255, 0.95);
+    --surface-tabs-bg: rgba(15, 23, 42, 0.055);
+    --surface-tabs-active: rgba(255, 255, 255, 0.9);
+    --surface-action-bar: rgba(250, 251, 253, 0.92);
+    --surface-toast: rgba(252, 252, 254, 0.94);
+    --surface-menu: rgba(252, 253, 255, 0.92);
+    --surface-subtle: rgba(15, 23, 42, 0.045);
+    --surface-chip: rgba(15, 23, 42, 0.06);
+    --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+    --scrollbar-thumb-hover: rgba(15, 23, 42, 0.34);
+
+    --border-inner: rgba(15, 23, 42, 0.08);
+    --border-subtle: rgba(15, 23, 42, 0.06);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --border-top-highlight: rgba(255, 255, 255, 0.92);
+    --border-selected: rgba(37, 99, 235, 0.55);
+    --specular-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --card-shadow-hover: 0 5px 16px rgba(15, 23, 42, 0.09);
+
+    --text-primary: rgba(15, 23, 42, 0.92);
+    --text-secondary: rgba(15, 23, 42, 0.64);
+    --text-muted: rgba(15, 23, 42, 0.45);
+
+    --accent-primary: #2563eb;
+    --accent-sensitive: #d97706;
+    --accent-danger: #dc2626;
+
+    --type-text: #52525b;
+    --type-code: #2563eb;
+    --type-log: #dc2626;
+    --type-url: #0d9488;
+    --type-color: #3f3f46;
+    --type-image: #9333ea;
+    --type-files: #65a30d;
+
+    --shadow-panel: 0 8px 28px rgba(15, 23, 42, 0.16);
+  }
+}
+
+/* Windows 高对比度模式适配：关闭装饰阴影与毛玻璃，完全遵循系统色 */
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"],
+  :root[data-theme="system"] {
+    --bg-glass-tint: Canvas;
+    --bg-solid-fallback: Canvas;
+    --surface-card: Canvas;
+    --surface-card-hover: ButtonFace;
+    --surface-card-selected: Highlight;
+    --surface-control: ButtonFace;
+    --surface-control-hover: Highlight;
+    --surface-input: Field;
+    --surface-input-focus: Field;
+    --surface-tabs-bg: Canvas;
+    --surface-tabs-active: Highlight;
+    --surface-action-bar: Canvas;
+    --surface-toast: Canvas;
+    --surface-menu: Canvas;
+    --surface-subtle: Canvas;
+    --surface-chip: ButtonFace;
+    --scrollbar-thumb: CanvasText;
+    --scrollbar-thumb-hover: Highlight;
+    --border-inner: CanvasText;
+    --border-subtle: CanvasText;
+    --border-strong: CanvasText;
+    --border-top-highlight: CanvasText;
+    --border-selected: Highlight;
+    --text-primary: CanvasText;
+    --text-secondary: GrayText;
+    --text-muted: GrayText;
+    --accent-primary: Highlight;
+    --accent-sensitive: LinkText;
+    --accent-danger: Mark;
+    --shadow-panel: none;
+  }
+
+  .glass-panel,
+  .transform-menu,
+  .toast-bar {
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}

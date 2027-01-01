@@ -1,0 +1,342 @@
+/* 独立自适应详情预览窗口样式（正文允许自由划词选择复制） */
+.detail-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-inner);
+  cursor: move;
+  flex-shrink: 0;
+}
+
+.detail-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.detail-meta-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.detail-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.detail-redact-banner {
+  margin: 8px 12px 0;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(245, 165, 36, 0.14);
+  border: 1px solid rgba(245, 165, 36, 0.4);
+  color: var(--accent-sensitive);
+  font-size: 11.5px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.detail-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  tab-size: 4;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.detail-text.mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.detail-text.wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.detail-text.nowrap {
+  white-space: pre;
+}
+
+.detail-body.image-split {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.detail-image-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+
+.detail-image-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 与实际 rendered 图片宽高完全一致的定位舞台，确保 OCR 划词层零偏移 */
+.detail-image-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.detail-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--border-inner);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.detail-image.with-overlay {
+  pointer-events: none;
+}
+
+/* 透明 Live Text 划词覆盖层 */
+.ocr-overlay-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.ocr-line {
+  position: absolute;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.ocr-word-slot {
+  display: inline;
+}
+
+.ocr-word {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  white-space: pre;
+  color: transparent;
+  background: transparent;
+  transform-origin: left top;
+  font-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  cursor: text;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ocr-word::selection,
+.ocr-sep::selection,
+.ocr-overlay-layer::selection {
+  background: rgba(59, 130, 246, 0.36);
+  color: transparent;
+}
+
+.ocr-sep {
+  position: absolute;
+  width: 1px;
+  overflow: hidden;
+  color: transparent;
+  font-size: 1px;
+  pointer-events: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* 右侧可选 OCR 文本对照栏 */
+.detail-ocr-panel {
+  width: 280px;
+  flex-shrink: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 9px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-inner);
+}
+
+.detail-ocr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.detail-ocr-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-ocr-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(245, 165, 36, 0.14);
+  border: 1px solid rgba(245, 165, 36, 0.38);
+  color: var(--accent-sensitive);
+  font-size: 11px;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+
+.detail-ocr-textarea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  resize: none;
+  border-radius: 7px;
+  border: 1px solid var(--border-inner);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.55;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.detail-ocr-textarea:focus {
+  border-color: var(--border-strong);
+}
+
+.detail-files-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-file-item {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-inner);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.detail-color-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-inner);
+}
+
+.detail-color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+}
+
+.detail-color-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.detail-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.detail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-inner);
+  background: var(--surface-subtle);
+  flex-shrink: 0;
+}
+
+.detail-status-tip {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}

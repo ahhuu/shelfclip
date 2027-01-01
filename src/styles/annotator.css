@@ -1,0 +1,399 @@
+/* 统一图片裁剪与标注编辑器样式（支持微信式全屏区域截图 + 预览大图内嵌编辑） */
+
+.region-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.annotator-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.annotator-root.is-region {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.annotator-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.annotator-canvas-box {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.annotator-root.is-region .annotator-canvas-box {
+  width: 100%;
+  height: 100%;
+}
+
+.annotator-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.annotator-root.is-edit .annotator-canvas {
+  border-radius: 6px;
+  border: 1px solid var(--border-inner);
+}
+
+/* 选区外部暗色遮罩（由 4 个 div 拼成镂空矩形，保证选区内部零色差） */
+.annotator-mask-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.annotator-dim {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* 顶部居中操作提示胶囊（拖拽框选前展示） */
+.annotator-hint-pill {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 12.5px;
+  letter-spacing: 0.2px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  z-index: 30;
+  white-space: nowrap;
+}
+
+/* 选区高亮边框与 8 向缩放控制点 */
+.annotator-selection-box {
+  position: absolute;
+  border: 2px solid #3b82f6;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.annotator-size-badge {
+  position: absolute;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.annotator-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #2563eb;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  z-index: 15;
+}
+
+.annotator-handle.nw,
+.annotator-handle.se {
+  cursor: nwse-resize;
+}
+
+.annotator-handle.ne,
+.annotator-handle.sw {
+  cursor: nesw-resize;
+}
+
+.annotator-handle.n,
+.annotator-handle.s {
+  cursor: ns-resize;
+}
+
+.annotator-handle.e,
+.annotator-handle.w {
+  cursor: ew-resize;
+}
+
+/* 已选中标注（矩形/椭圆/箭头/文字）的可调节虚线框与控制点 */
+.annotator-shape-selection {
+  position: absolute;
+  border: 1px dashed rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.55);
+  pointer-events: none;
+  z-index: 16;
+  box-sizing: border-box;
+}
+
+.annotator-shape-handle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 1.5px solid #ffffff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  z-index: 18;
+}
+
+.annotator-shape-handle.nw,
+.annotator-shape-handle.se {
+  cursor: nwse-resize;
+}
+
+.annotator-shape-handle.ne,
+.annotator-shape-handle.sw {
+  cursor: nesw-resize;
+}
+
+.annotator-shape-handle.n,
+.annotator-shape-handle.s {
+  cursor: ns-resize;
+}
+
+.annotator-shape-handle.e,
+.annotator-shape-handle.w {
+  cursor: ew-resize;
+}
+
+.annotator-shape-handle.endpoint {
+  cursor: grab;
+}
+
+.annotator-shape-handle.endpoint:active {
+  cursor: grabbing;
+}
+
+/* 行内文字输入浮框 */
+.annotator-text-input {
+  position: absolute;
+  z-index: 25;
+  min-width: 118px;
+  min-height: 32px;
+  padding: 4px 8px;
+  margin: 0;
+  border: 1.5px dashed #3b82f6;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  font-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  white-space: pre;
+}
+
+/* 微信风毛玻璃标注工具栏 */
+.annotator-toolbar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(24, 28, 36, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px) saturate(140%);
+  color: #f1f5f9;
+  z-index: 40;
+  max-width: calc(100vw - 16px);
+}
+
+.annotator-toolbar.is-floating {
+  position: fixed;
+}
+
+.annotator-toolbar.is-docked {
+  flex-shrink: 0;
+  align-self: center;
+  margin-bottom: 8px;
+  max-width: 100%;
+  justify-content: center;
+}
+
+.annotator-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.annotator-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 2px;
+}
+
+.annotator-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.annotator-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.annotator-btn.active {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: rgba(96, 165, 250, 0.72);
+  color: #ffffff;
+}
+
+.annotator-btn.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.annotator-btn.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.annotator-btn.danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fecaca;
+}
+
+.annotator-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+/* 调色板圆点 */
+.annotator-color-dot {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+
+.annotator-color-dot:hover {
+  transform: scale(1.12);
+}
+
+.annotator-color-dot.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px #3b82f6;
+  transform: scale(1.1);
+}
+
+/* 线宽圆点按钮 */
+.annotator-width-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.annotator-width-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.annotator-width-btn.active {
+  background: rgba(59, 130, 246, 0.26);
+  border-color: rgba(96, 165, 250, 0.65);
+}
+
+.annotator-width-dot {
+  display: block;
+  border-radius: 50%;
+  background: #f1f5f9;
+}
+
+.annotator-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.annotator-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fca5a5;
+  font-size: 13px;
+}

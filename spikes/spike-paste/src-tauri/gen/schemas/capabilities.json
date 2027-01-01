@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Spike 0.2 最小权限声明","local":true,"windows":["main"],"permissions":["core:default","core:window:allow-hide","core:window:allow-show","core:window:allow-set-focus","core:window:allow-start-dragging"]}}

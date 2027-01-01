@@ -1,0 +1,62 @@
+/* 液态玻璃质感面板样式：Win11 交由原生 DWM 硬件圆角裁切与主题边框，彻底消除白边与四角凸物 */
+.glass-panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-glass-tint);
+  background-image: var(--bg-glass-sheen);
+  background-clip: padding-box;
+  border: 1px solid var(--border-inner);
+  border-top-color: var(--border-top-highlight);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--specular-inset);
+  backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(var(--glass-blur-px)) saturate(var(--glass-saturation));
+  overflow: hidden;
+  transition: background-color var(--motion-fast), border-color var(--motion-fast);
+}
+
+/* Win11 原生 DWM 边框与 8px 硬件圆角裁切：禁用 CSS 外圆角与外边框，杜绝双重边框与漏白 */
+.glass-panel.win11-native-frame {
+  border: none;
+  border-radius: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="light"] .glass-panel.win11-native-frame {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* 关闭镜面高光时切换为极简柔和磨砂 */
+:root[data-specular="off"] .glass-panel {
+  background-image: none;
+  border-top-color: var(--border-inner);
+  box-shadow: none;
+}
+
+/* 纯净磨砂 / 系统关闭透明效果时的降级底色 */
+.glass-panel.solid-fallback,
+:root[data-material="solid"] .glass-panel {
+  background-color: var(--bg-solid-fallback);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Mica / Tabbed 材质：让原生云母纹理透出，仅叠加极薄光泽 */
+:root[data-material="mica"] .glass-panel,
+:root[data-material="tabbed"] .glass-panel {
+  background-color: transparent;
+}
+
+/* Win10 下使用克制的 4px 圆角 */
+.glass-panel.win10-surface {
+  border-radius: 4px;
+}
+
+/* 悬浮菜单与 Toast 统一使用磨砂玻璃层 */
+.transform-menu,
+.toast-bar {
+  backdrop-filter: blur(calc(var(--glass-blur-px) * 0.9)) saturate(var(--glass-saturation));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur-px) * 0.9)) saturate(var(--glass-saturation));
+}
